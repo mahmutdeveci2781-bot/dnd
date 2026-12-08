@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karakter Gelişim Günlüğü — Haftalık Hedef RPG</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            rpg: ['Cinzel', 'Georgia', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0f1117;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Özel kaydırma çubuğu */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a3142;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b445c;
+    }
+
+    /* Mikro animasyonlar */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      70% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.25); }
+      50% { box-shadow: 0 0 36px rgba(245, 158, 11, 0.55); }
+    }
+    .animate-gold-glow {
+      animation: pulseGlow 2.2s infinite ease-in-out;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(270px) rotate(540deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: confettiFall 1.8s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0f1117] text-slate-100 pb-32 sm:pb-28 selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Üst Arka Plan Parıltısı -->
+  <div class="fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-amber-500/[0.06] via-indigo-500/[0.03] to-transparent pointer-events-none -z-10"></div>
+
+  <!-- Ana Uygulama Konteyneri -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+    <!-- 1. KARAKTER BAŞLIĞI & ÖZET KARTI -->
+    <header class="bg-[#181c26] border border-slate-800/90 rounded-2xl p-5 sm:p-6 shadow-xl shadow-black/30 relative overflow-hidden">
+      <div class="absolute -top-16 -right-16 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
+        <!-- Sol: Seviye, İsim ve Unvan -->
+        <div class="flex items-center gap-4">
+          <div class="relative shrink-0">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-500/20 via-[#212736] to-slate-900 border-2 border-amber-500/60 flex flex-col items-center justify-center shadow-lg shadow-amber-500/10">
+              <span class="text-[10px] uppercase tracking-widest text-amber-400/90 font-bold">SVY</span>
+              <span id="char-level" class="font-rpg text-2xl sm:text-3xl font-extrabold text-amber-400 leading-none mt-0.5">1</span>
+            </div>
+            <div class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center shadow-md" title="Karakter Seviyesi">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+
+          <div class="min-w-0">
+            <div id="char-name-row" class="flex items-center gap-2">
+              <h1 id="char-name-display" class="font-rpg text-xl sm:text-2xl font-bold text-white tracking-wide truncate">Maceracı</h1>
+              <button id="btn-edit-name" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-slate-800/80 transition" title="Karakter Adını Düzenle" aria-label="Karakter Adını Düzenle">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+              </button>
+            </div>
+
+            <!-- İsim Düzenleme Formu -->
+            <form id="char-name-form" class="hidden flex items-center gap-2">
+              <input id="char-name-input" type="text" maxlength="24" class="bg-[#0f1117] border border-amber-500/60 rounded-lg px-2.5 py-1 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 w-40 sm:w-48" />
+              <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">Kaydet</button>
+              <button id="btn-cancel-name" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition">İptal</button>
+            </form>
+
+            <p id="char-title" class="text-xs sm:text-sm text-amber-400/90 font-medium mt-0.5">Çırak Maceracı</p>
+            <p class="text-[11px] text-slate-400 mt-1">Haftalık hedeflerini tamamla · Stat kazan · Serini koru</p>
+          </div>
+        </div>
+
+        <!-- Sağ: Özet İstatistik Rozetleri ve Yedekleme Butonları -->
+        <div class="flex flex-col gap-2.5">
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="bg-[#0f1117]/80 border border-slate-800 rounded-xl px-3 py-2.5 text-center">
+              <div class="text-[11px] text-slate-400 font-medium">Tamamlanan</div>
+              <div id="summary-completions" class="text-lg sm:text-xl font-bold text-white mt-0.5">0</div>
+            </div>
+            <div class="bg-[#0f1117]/80 border border-slate-800 rounded-xl px-3 py-2.5 text-center">
+              <div class="text-[11px] text-slate-400 font-medium">En Uzun Seri</div>
+              <div class="text-lg sm:text-xl font-bold text-amber-400 mt-0.5 flex items-center justify-center gap-1">
+                <span class="text-sm">🔥</span><span id="summary-best-streak">0</span><span class="text-xs font-semibold text-amber-300/80">hf</span>
+              </div>
+            </div>
+            <div class="bg-[#0f1117]/80 border border-slate-800 rounded-xl px-3 py-2.5 text-center">
+              <div class="text-[11px] text-slate-400 font-medium">Toplam Stat</div>
+              <div id="summary-total-stats" class="text-lg sm:text-xl font-bold text-emerald-400 mt-0.5">0</div>
+            </div>
+          </div>
+
+          <!-- JSON Yedek Al / Yedek Yükle -->
+          <div class="flex items-center gap-2">
+            <button id="btn-export-backup" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 active:scale-[0.98] border border-slate-700/80 text-slate-200 font-semibold text-xs transition" title="Tüm verilerini JSON dosyası olarak indir">
+              <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Yedek Al (JSON)
+            </button>
+            <button id="btn-import-backup" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 active:scale-[0.98] border border-slate-700/80 text-slate-200 font-semibold text-xs transition" title="Daha önce aldığın JSON yedeğini geri yükle">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              Yedek Yükle
+            </button>
+            <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. ANA İÇERİK IZGARASI -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- SOL KOLON: 6 D&D STATI + SVG RADAR GRAFİĞİ + MACERA GÜNLÜĞÜ -->
+      <section class="lg:col-span-5 space-y-6">
+        <div class="bg-[#181c26] border border-slate-800/90 rounded-2xl p-5 shadow-xl shadow-black/20">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-rpg text-lg font-bold text-amber-400 tracking-wide">Karakter Statları</h2>
+              <p class="text-xs text-slate-400">0'dan başlayan, üst limitsiz RPG nitelik puanları</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 border border-slate-700/70">Taban: 0 · Sınırsız</span>
+          </div>
+
+          <!-- Dinamik SVG Altıgen Radar Grafiği -->
+          <div class="flex justify-center items-center py-2">
+            <svg id="radar-chart" viewBox="0 0 300 280" class="w-full max-w-[290px] h-auto overflow-visible" role="img" aria-label="Karakter statları radar grafiği"></svg>
+          </div>
+
+          <!-- 6 Stat Kartları Izgarası -->
+          <div id="stats-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3 mt-4"></div>
+        </div>
+
+        <!-- MACERA GÜNLÜĞÜ -->
+        <div class="bg-[#181c26] border border-slate-800/90 rounded-2xl p-5 shadow-xl shadow-black/20">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-rpg text-base font-bold text-amber-400 tracking-wide flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              Macera Günlüğü
+            </h2>
+            <span id="log-count" class="text-xs text-slate-400">0 kayıt</span>
+          </div>
+
+          <div id="activity-log" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- SAĞ KOLON: HAFTALIK GÖREVLER & SERİ TAKİBİ -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="bg-[#181c26] border border-slate-800/90 rounded-2xl p-5 shadow-xl shadow-black/20">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-rpg text-lg font-bold text-amber-400 tracking-wide">Haftalık Görevler</h2>
+              <p class="text-xs text-slate-400 mt-0.5">
+                <span id="active-week-range" class="text-slate-200 font-medium">Bu Hafta</span> ·
+                Hedefi tamamlanan:
+                <span id="weekly-goals-progress-text" class="text-amber-400 font-semibold">0 / 0</span>
+              </p>
+            </div>
+
+            <button id="btn-open-task-modal" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              Yeni Görev Ekle
+            </button>
+          </div>
+
+          <!-- Hızlı Görev Ekleme Çubuğu -->
+          <form id="quick-add-form" novalidate class="mb-5 bg-[#0f1117]/80 border border-slate-800 rounded-2xl p-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="quick-task-title" type="text" maxlength="60" placeholder="Hızlı görev ekle... (Örn: 30 dk kitap oku)" class="flex-1 bg-[#181c26] border border-slate-700/90 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition" />
+              <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                <select id="quick-task-stat" aria-label="Stat seçimi" class="flex-1 sm:flex-none bg-[#181c26] border border-slate-700/90 rounded-xl px-2.5 py-2.5 text-sm font-semibold text-amber-300 focus:outline-none focus:border-amber-500 transition">
+                  <option value="STR">STR (Güç)</option>
+                  <option value="CON">CON (Day.)</option>
+                  <option value="INT">INT (Zeka)</option>
+                  <option value="WIS">WIS (Bilg.)</option>
+                  <option value="DEX">DEX (Çev.)</option>
+                  <option value="CHA">CHA (Kar.)</option>
+                </select>
+                <select id="quick-task-target" aria-label="Haftalık hedef gün" class="flex-1 sm:flex-none bg-[#181c26] border border-slate-700/90 rounded-xl px-2.5 py-2.5 text-sm font-semibold text-slate-200 focus:outline-none focus:border-amber-500 transition">
+                  <option value="1">1 gün/hf</option>
+                  <option value="2">2 gün/hf</option>
+                  <option value="3" selected>3 gün/hf</option>
+                  <option value="4">4 gün/hf</option>
+                  <option value="5">5 gün/hf</option>
+                  <option value="6">6 gün/hf</option>
+                  <option value="7">7 gün/hf</option>
+                </select>
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-500/90 hover:bg-amber-400 active:scale-[0.98] text-slate-950 font-bold text-sm transition shrink-0">
+                  Ekle
+                </button>
+              </div>
+            </div>
+            <p id="quick-add-error" class="hidden text-xs text-rose-400 font-medium mt-2 pl-1">Lütfen önce bir görev adı yaz.</p>
+          </form>
+
+          <!-- Haftalık Hedef İlerleme Çubuğu -->
+          <div class="w-full h-2 bg-[#0f1117] rounded-full overflow-hidden mb-5 border border-slate-800/80">
+            <div id="weekly-goals-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-500 rounded-full" style="width: 0%"></div>
+          </div>
+
+          <!-- Görev Listesi -->
+          <div id="tasks-container" class="space-y-3.5"></div>
+
+          <!-- Boş Görev Durumu -->
+          <div id="empty-tasks-state" class="hidden text-center py-10 px-4 border border-dashed border-slate-700/80 rounded-2xl bg-[#0f1117]/40">
+            <div class="text-3xl mb-2">⚔️</div>
+            <h3 class="text-sm font-semibold text-slate-200">Henüz aktif bir görevin yok</h3>
+            <p class="text-xs text-slate-400 mt-1 max-w-xs mx-auto">Karakterini geliştirmek için yukarıdaki hızlı ekleme alanını veya "Yeni Görev Ekle" butonunu kullan.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. YILLIK 52 HAFTA TAKVİMİ -->
+    <section class="bg-[#181c26] border border-slate-800/90 rounded-2xl p-5 sm:p-6 shadow-xl shadow-black/20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="font-rpg text-lg font-bold text-amber-400 tracking-wide flex items-center gap-2">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Yıllık 52 Hafta Takvimi
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Tamamladığın haftaların üzerine tıklayarak yeşile boya ·
+            <span id="annual-progress-text" class="text-emerald-400 font-semibold">0 / 52 Hafta Tamamlandı (%0)</span>
+          </p>
+        </div>
+
+        <!-- Yıl Seçici & Bu Haftayı İşaretle Kısayolu -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-toggle-current-week" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.98] text-emerald-300 border border-emerald-500/35 font-semibold text-xs transition" title="İçinde bulunduğun haftayı hızlıca işaretle veya kaldır">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span id="btn-toggle-current-week-label">Bu Haftayı İşaretle</span>
+          </button>
+
+          <div class="inline-flex items-center bg-[#0f1117] border border-slate-700/90 rounded-xl p-1">
+            <button id="btn-prev-year" type="button" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition" title="Önceki Yıl" aria-label="Önceki Yıl">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <select id="calendar-year-select" aria-label="Yıl Seçimi" class="bg-transparent text-amber-300 font-bold text-sm px-2.5 py-1 focus:outline-none cursor-pointer"></select>
+            <button id="btn-next-year" type="button" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition" title="Sonraki Yıl" aria-label="Sonraki Yıl">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yıllık İlerleme Çubuğu -->
+      <div class="w-full h-2 bg-[#0f1117] rounded-full overflow-hidden mb-5 border border-slate-800/80">
+        <div id="annual-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-500 rounded-full" style="width: 0%"></div>
+      </div>
+
+      <!-- 52 Hafta Kareleri Grid'i -->
+      <div id="annual-weeks-grid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-[repeat(13,minmax(0,1fr))] gap-2"></div>
+
+      <!-- Açıklama (Legend) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-emerald-500/80 border border-emerald-400 shadow-sm shadow-emerald-500/30"></span>
+            Tamamlandı
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-[#0f1117] border-2 border-amber-400"></span>
+            Mevcut Hafta
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-[#0f1117] border border-slate-700/80"></span>
+            Tamamlanmadı
+          </span>
+        </div>
+        <span class="text-slate-500">İpucu: Detaylı tarih aralığı için karelerin üzerine gel</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- PROTOTİP SİMÜLASYON & TEST ÇUBUĞU (Alt Sabit Çubuk) -->
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-[#131722]/95 backdrop-blur-md border-t border-slate-800 shadow-2xl">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 text-xs sm:text-sm">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-semibold text-xs">
+          <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+          Simülasyon
+        </span>
+        <span id="sim-date-display" class="text-slate-100 font-semibold"></span>
+        <span id="sim-offset-badge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold"></span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-next-day" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm transition shadow-md shadow-indigo-600/20">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          +1 Gün İlerle
+        </button>
+        <button id="btn-next-week" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 active:scale-[0.98] text-amber-300 border border-amber-500/35 font-semibold text-xs sm:text-sm transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+          Sonraki Haftaya Geç (Pzt)
+        </button>
+        <button id="btn-reset-data" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 hover:border-rose-500/40 border border-slate-700 text-slate-300 font-medium text-xs sm:text-sm transition">
+          Verileri Sıfırla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- YENİ GÖREV EKLEME MODALI -->
+  <div id="task-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div id="task-modal-card" class="bg-[#181c26] border border-slate-700/90 rounded-2xl w-full max-w-lg p-6 shadow-2xl animate-pop-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-rpg text-lg font-bold text-amber-400">Yeni Görev Oluştur</h3>
+        <button id="btn-close-task-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Kapat">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="add-task-form" novalidate class="space-y-4">
+        <div>
+          <label for="task-title-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Görev Adı</label>
+          <input id="task-title-input" type="text" maxlength="60" placeholder="Örn: 30 sayfa kitap oku, 15 dk meditasyon..." class="w-full bg-[#0f1117] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition" />
+          <p id="modal-task-error" class="hidden text-xs text-rose-400 font-medium mt-1.5">Lütfen geçerli bir görev adı gir.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Haftalık Hedef (Kaç gün yapacaksın?)</label>
+          <div id="target-selector-row" class="grid grid-cols-7 gap-1.5"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Bağlı Olduğu D&amp;D Statı</label>
+          <div id="stat-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="btn-cancel-task-modal" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-sm transition">İptal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20">Görevi Ekle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STAT ARTIŞI KUTLAMA MODALI -->
+  <div id="stat-up-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative bg-gradient-to-b from-[#1e2433] to-[#131722] border-2 border-amber-500/80 rounded-3xl w-full max-w-md p-7 text-center shadow-2xl animate-pop-in animate-gold-glow overflow-hidden">
+      <div id="confetti-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+      <div class="relative z-10">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/50 text-3xl mb-4 shadow-inner">
+          ⚔️
+        </div>
+        <div class="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-400 mb-1">HAFTALIK HEDEF TAMAMLANDI</div>
+        <h3 class="font-rpg text-2xl sm:text-3xl font-extrabold text-white mb-2">STAT ARTIŞI!</h3>
+        <p id="stat-up-message" class="text-lg font-bold text-amber-300 mb-2">+1 STR Kazandın!</p>
+        <p id="stat-up-subtext" class="text-xs sm:text-sm text-slate-300 mb-6">Haftalık hedefini başarıyla tamamladın. Karakterin artık daha güçlü!</p>
+
+        <button id="btn-close-stat-up" type="button" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm tracking-wide transition shadow-lg shadow-amber-500/25">
+          Maceraya Devam Et
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÖZEL ONAY MODALI -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-[#181c26] border border-slate-700 rounded-2xl w-full max-w-sm p-6 shadow-2xl animate-pop-in">
+      <h3 id="confirm-title" class="font-rpg text-lg font-bold text-white mb-2">Emin misin?</h3>
+      <p id="confirm-message" class="text-sm text-slate-300 mb-6">Bu işlem geri alınamaz.</p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="btn-confirm-cancel" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-sm transition">Vazgeç</button>
+        <button id="btn-confirm-ok" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm transition">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM TOAST ALANI -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <script>
+    // =========================================================================
+    // 1. SABİTLER & D&D STAT TANIMLARI
+    // =========================================================================
+    const STORAGE_KEY = 'dnd_habit_rpg_weekly_v1';
+    const STAT_KEYS = ['STR', 'CON', 'INT', 'WIS', 'DEX', 'CHA'];
+    const WEEKDAY_LABELS = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+
+    const STAT_CONFIG = {
+      STR: {
+        code: 'STR',
+        name: 'Güç',
+        desc: 'Antrenman, ağırlık, şınav ve fiziksel kuvvet',
+        hex: '#ef4444',
+        badgeClass: 'bg-red-500/15 text-red-300 border-red-500/35',
+        barClass: 'bg-red-500'
+      },
+      CON: {
+        code: 'CON',
+        name: 'Dayanıklılık',
+        desc: 'Beslenme, su içme, uyku ve sağlık alışkanlıkları',
+        hex: '#10b981',
+        badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
+        barClass: 'bg-emerald-500'
+      },
+      INT: {
+        code: 'INT',
+        name: 'Zeka',
+        desc: 'Ders çalışma, kitap okuma, kodlama ve öğrenme',
+        hex: '#3b82f6',
+        badgeClass: 'bg-blue-500/15 text-blue-300 border-blue-500/35',
+        barClass: 'bg-blue-500'
+      },
+      WIS: {
+        code: 'WIS',
+        name: 'Bilgelik',
+        desc: 'Meditasyon, günlük tutma, farkındalık ve disiplin',
+        hex: '#a855f7',
+        badgeClass: 'bg-purple-500/15 text-purple-300 border-purple-500/35',
+        barClass: 'bg-purple-500'
+      },
+      DEX: {
+        code: 'DEX',
+        name: 'Çeviklik',
+        desc: 'Esneme, enstrüman, dil pratiği ve el becerileri',
+        hex: '#f59e0b',
+        badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+        barClass: 'bg-amber-500'
+      },
+      CHA: {
+        code: 'CHA',
+        name: 'Karizma',
+        desc: 'İletişim, öz bakım, sunum ve sosyal beceriler',
+        hex: '#f43f5e',
+        badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/35',
+        barClass: 'bg-rose-500'
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // =========================================================================
+    // 2. TARİH & HAFTA (PAZARTESİ–PAZAR) YARDIMCILARI
+    // =========================================================================
+    function getSimulatedDate(offsetDays = 0) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + offsetDays);
+      return d;
+    }
+
+    function toDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateKey(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setHours(12, 0, 0, 0);
+      return dt;
+    }
+
+    function getTodayDate() {
+      return getSimulatedDate(state.dayOffset);
+    }
+
+    function getTodayKey() {
+      return toDateKey(getTodayDate());
+    }
+
+    function getMondayOfDate(dateObj) {
+      const d = new Date(dateObj.getTime());
+      d.setHours(12, 0, 0, 0);
+      const day = d.getDay(); // 0 = Paz, 1 = Pzt, ..., 6 = Cmt
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function getWeekKey(dateObj) {
+      return toDateKey(getMondayOfDate(dateObj));
+    }
+
+    function getCurrentWeekKey() {
+      return getWeekKey(getTodayDate());
+    }
+
+    function getPreviousWeekKey(weekKey) {
+      const mon = parseDateKey(weekKey);
+      mon.setDate(mon.getDate() - 7);
+      return toDateKey(mon);
+    }
+
+    function getWeekDateKeys(weekKey) {
+      const mon = parseDateKey(weekKey);
+      const keys = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(mon.getTime());
+        d.setDate(mon.getDate() + i);
+        keys.push(toDateKey(d));
+      }
+      return keys;
+    }
+
+    function getDaysUntilNextMonday(dateObj) {
+      const day = dateObj.getDay();
+      return day === 0 ? 1 : 8 - day;
+    }
+
+    function formatTurkishFullDate(dateObj) {
+      const dayMonthYear = dateObj.toLocaleDateString('tr-TR', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+      const weekday = dateObj.toLocaleDateString('tr-TR', { weekday: 'long' });
+      const capWeekday = weekday.charAt(0).toUpperCase() + weekday.slice(1);
+      return `${dayMonthYear}, ${capWeekday}`;
+    }
+
+    function formatShortDate(dateKey) {
+      if (!dateKey) return '';
+      const d = parseDateKey(dateKey);
+      return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+    }
+
+    function formatWeekRange(weekKey) {
+      const keys = getWeekDateKeys(weekKey);
+      return `${formatShortDate(keys[0])} – ${formatShortDate(keys[6])}`;
+    }
+
+    function getModifier(val) {
+      return `+${val}`;
+    }
+
+    function getCharacterTitle(totalStats) {
+      if (totalStats >= 30) return 'Efsanevi Şampiyon';
+      if (totalStats >= 20) return 'Usta Stratejist';
+      if (totalStats >= 12) return 'Kıdemli Şövalye';
+      if (totalStats >= 6) return 'Gelişen Savaşçı';
+      if (totalStats >= 2) return 'Azimli Kaşif';
+      return 'Çırak Maceracı';
+    }
+
+    function getFirstMondayOfYear(year) {
+      const jan4 = new Date(year, 0, 4, 12, 0, 0, 0);
+      return getMondayOfDate(jan4);
+    }
+
+    function getWeekRangeForYear(year, weekNum) {
+      const firstMon = getFirstMondayOfYear(year);
+      const start = new Date(firstMon.getTime());
+      start.setDate(firstMon.getDate() + (weekNum - 1) * 7);
+      const end = new Date(start.getTime());
+      end.setDate(start.getDate() + 6);
+      return { start, end };
+    }
+
+    function getCurrentWeekNumber(dateObj) {
+      const year = dateObj.getFullYear();
+      const firstMon = getFirstMondayOfYear(year);
+      const currentMon = getMondayOfDate(dateObj);
+      const diffDays = Math.round((currentMon - firstMon) / (1000 * 60 * 60 * 24));
+      const weekNum = Math.floor(diffDays / 7) + 1;
+      return Math.min(52, Math.max(1, weekNum));
+    }
+
+    // =========================================================================
+    // 3. UYGULAMA DURUMU (STATE) & LOCALSTORAGE
+    // =========================================================================
+    function createDefaultState() {
+      const today = getSimulatedDate(0);
+      const todayKey = toDateKey(today);
+      const weekKey = getWeekKey(today);
+
+      return {
+        characterName: 'Maceracı',
+        stats: { STR: 0, CON: 0, INT: 0, WIS: 0, DEX: 0, CHA: 0 },
+        totalCompletions: 0,
+        bestWeeklyStreak: 0,
+        dayOffset: 0,
+        lastCheckedWeekKey: weekKey,
+        completedWeeks: {},
+        tasks: [
+          {
+            id: 'task-init-1',
+            title: '2 saat ders çalış',
+            stat: 'INT',
+            weeklyTarget: 5,
+            weeklyStreak: 0,
+            completedDates: [],
+            awardedWeeks: []
+          },
+          {
+            id: 'task-init-2',
+            title: 'Spor yap',
+            stat: 'STR',
+            weeklyTarget: 3,
+            weeklyStreak: 0,
+            completedDates: [],
+            awardedWeeks: []
+          },
+          {
+            id: 'task-init-3',
+            title: 'Düzgün beslen',
+            stat: 'CON',
+            weeklyTarget: 5,
+            weeklyStreak: 0,
+            completedDates: [],
+            awardedWeeks: []
+          }
+        ],
+        logs: [
+          {
+            id: 'log-init',
+            type: 'info',
+            text: 'Macera başladı! Haftalık hedeflerini tamamlayarak stat kazan ve serini koru.',
+            dateKey: todayKey
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || !parsed.stats || !Array.isArray(parsed.tasks)) {
+          return createDefaultState();
+        }
+        STAT_KEYS.forEach(k => {
+          if (typeof parsed.stats[k] !== 'number' || Number.isNaN(parsed.stats[k])) {
+            parsed.stats[k] = 0;
+          }
+        });
+        parsed.tasks = parsed.tasks.map(t => ({
+          id: t.id || ('task-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+          title: String(t.title || 'Görev'),
+          stat: STAT_CONFIG[t.stat] ? t.stat : 'STR',
+          weeklyTarget: Math.min(7, Math.max(1, Number(t.weeklyTarget) || 3)),
+          weeklyStreak: Math.max(0, Number(t.weeklyStreak) || 0),
+          completedDates: Array.isArray(t.completedDates) ? t.completedDates : [],
+          awardedWeeks: Array.isArray(t.awardedWeeks) ? t.awardedWeeks : []
+        }));
+        if (!Array.isArray(parsed.logs)) parsed.logs = [];
+        if (typeof parsed.dayOffset !== 'number') parsed.dayOffset = 0;
+        if (typeof parsed.bestWeeklyStreak !== 'number') parsed.bestWeeklyStreak = 0;
+        if (typeof parsed.totalCompletions !== 'number') parsed.totalCompletions = 0;
+        if (!parsed.lastCheckedWeekKey) {
+          parsed.lastCheckedWeekKey = getWeekKey(getSimulatedDate(parsed.dayOffset));
+        }
+        if (!parsed.completedWeeks || typeof parsed.completedWeeks !== 'object' || Array.isArray(parsed.completedWeeks)) {
+          parsed.completedWeeks = {};
+        }
+        return parsed;
+      } catch (err) {
+        console.error('Veri yüklenemedi, varsayılan durum kullanılıyor:', err);
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Veri kaydedilemedi:', err);
+      }
+    }
+
+    let state = loadState();
+    let selectedModalStat = 'STR';
+    let selectedModalTarget = 3;
+    let selectedCalendarYear = getTodayDate().getFullYear();
+    let pendingConfirmAction = null;
+
+    // =========================================================================
+    // 4. HAFTALIK GEÇİŞ & ÇEKİRDEK OYUN MANTIĞI
+    // =========================================================================
+    function addLog(type, text) {
+      state.logs.unshift({
+        id: 'log-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        type,
+        text,
+        dateKey: getTodayKey()
+      });
+      if (state.logs.length > 50) {
+        state.logs = state.logs.slice(0, 50);
+      }
+    }
+
+    function getTaskCompletedInWeek(task, weekKey) {
+      const weekDates = new Set(getWeekDateKeys(weekKey));
+      return task.completedDates.filter(d => weekDates.has(d));
+    }
+
+    function evaluateWeekTransition() {
+      const currentWeekKey = getCurrentWeekKey();
+      if (state.lastCheckedWeekKey === currentWeekKey) return;
+
+      const prevWeekKey = getPreviousWeekKey(currentWeekKey);
+      let brokenCount = 0;
+      let keptCount = 0;
+
+      state.tasks.forEach(task => {
+        const wonLastWeek = task.awardedWeeks.includes(prevWeekKey);
+        if (wonLastWeek && task.weeklyStreak > 0) {
+          keptCount += 1;
+        } else {
+          if (task.weeklyStreak > 0) {
+            brokenCount += 1;
+            addLog('warn', `Yeni hafta: "${task.title}" geçen hafta hedefe ulaşamadığı için haftalık seri sıfırlandı.`);
+          }
+          task.weeklyStreak = 0;
+        }
+      });
+
+      state.lastCheckedWeekKey = currentWeekKey;
+      addLog('info', `Yeni haftaya geçildi (${formatWeekRange(currentWeekKey)}).`);
+
+      if (brokenCount > 0) {
+        showToast(`Yeni hafta! ${brokenCount} görevin serisi sıfırlandı.`, 'info');
+      } else if (keptCount > 0) {
+        showToast(`Yeni hafta! ${keptCount} görevin haftalık serisi korundu 🔥`, 'success');
+      }
+    }
+
+    function createTask(title, statKey, weeklyTarget) {
+      const cleanTitle = String(title || '').trim();
+      const validStat = STAT_CONFIG[statKey] ? statKey : 'STR';
+      const validTarget = Math.min(7, Math.max(1, Number(weeklyTarget) || 3));
+      if (!cleanTitle) return false;
+
+      state.tasks.unshift({
+        id: 'task-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+        title: cleanTitle,
+        stat: validStat,
+        weeklyTarget: validTarget,
+        weeklyStreak: 0,
+        completedDates: [],
+        awardedWeeks: []
+      });
+
+      addLog('info', `Yeni görev eklendi: "${cleanTitle}" (${validStat} · Haftada ${validTarget} gün)`);
+      saveState();
+      renderAll();
+      showToast(`Yeni görev eklendi: "${cleanTitle}"`, 'success');
+      return true;
+    }
+
+    function completeTaskToday(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      const todayKey = getTodayKey();
+      const weekKey = getCurrentWeekKey();
+
+      if (task.completedDates.includes(todayKey)) return;
+
+      task.completedDates.push(todayKey);
+      state.totalCompletions += 1;
+
+      const doneThisWeek = getTaskCompletedInWeek(task, weekKey).length;
+      const alreadyAwardedThisWeek = task.awardedWeeks.includes(weekKey);
+      let triggeredStatUp = false;
+
+      if (!alreadyAwardedThisWeek && doneThisWeek >= task.weeklyTarget) {
+        task.awardedWeeks.push(weekKey);
+        state.stats[task.stat] += 1;
+        task.weeklyStreak += 1;
+        if (task.weeklyStreak > state.bestWeeklyStreak) {
+          state.bestWeeklyStreak = task.weeklyStreak;
+        }
+        triggeredStatUp = true;
+        addLog('statup', `Haftalık hedef tamamlandı! "${task.title}" (${doneThisWeek}/${task.weeklyTarget}) → +1 ${task.stat} & 🔥 ${task.weeklyStreak} hafta seri!`);
+      } else if (alreadyAwardedThisWeek) {
+        addLog('complete', `"${task.title}" için ekstra gün tamamlandı (${doneThisWeek}/${task.weeklyTarget}).`);
+      } else {
+        addLog('complete', `"${task.title}" bugün tamamlandı (${doneThisWeek}/${task.weeklyTarget} gün).`);
+      }
+
+      saveState();
+      renderAll();
+
+      if (triggeredStatUp) {
+        openStatUpModal(task.stat, task.weeklyStreak, task.title);
+      } else if (alreadyAwardedThisWeek) {
+        showToast(`Ekstra gün tamamlandı! (${doneThisWeek}/${task.weeklyTarget})`, 'success');
+      } else {
+        showToast(`Tamamlandı! Bu hafta ${doneThisWeek}/${task.weeklyTarget} gün`, 'success');
+      }
+    }
+
+    function undoTaskToday(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      const todayKey = getTodayKey();
+      const weekKey = getCurrentWeekKey();
+
+      if (!task.completedDates.includes(todayKey)) return;
+
+      task.completedDates = task.completedDates.filter(d => d !== todayKey);
+      state.totalCompletions = Math.max(0, state.totalCompletions - 1);
+
+      const doneThisWeek = getTaskCompletedInWeek(task, weekKey).length;
+      const wasAwardedThisWeek = task.awardedWeeks.includes(weekKey);
+
+      if (wasAwardedThisWeek && doneThisWeek < task.weeklyTarget) {
+        task.awardedWeeks = task.awardedWeeks.filter(w => w !== weekKey);
+        state.stats[task.stat] = Math.max(0, state.stats[task.stat] - 1);
+        task.weeklyStreak = Math.max(0, task.weeklyStreak - 1);
+        addLog('info', `"${task.title}" geri alındı (Haftalık ödül ve +1 ${task.stat} geri çekildi).`);
+      } else {
+        addLog('info', `"${task.title}" görevinin bugünkü işareti geri alındı.`);
+      }
+
+      saveState();
+      renderAll();
+      showToast('Bugünkü tamamlama geri alındı.', 'info');
+    }
+
+    function deleteTask(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      openConfirmModal(
+        'Görevi Sil',
+        `"${task.title}" görevini silmek istediğine emin misin? Kazandığın stat puanları korunur.`,
+        () => {
+          state.tasks = state.tasks.filter(t => t.id !== taskId);
+          addLog('info', `"${task.title}" görevi silindi.`);
+          saveState();
+          renderAll();
+          showToast('Görev silindi.', 'info');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 5. ARAYÜZ ÇİZİM FONKSİYONLARI (RENDER)
+    // =========================================================================
+    function renderAll() {
+      renderHeader();
+      renderRadarChart();
+      renderStatsGrid();
+      renderTasks();
+      renderLogs();
+      renderWeeklyCalendar();
+      renderSimBar();
+    }
+
+    function renderHeader() {
+      const totalStats = STAT_KEYS.reduce((sum, key) => sum + state.stats[key], 0);
+      const level = 1 + totalStats;
+
+      if ($('char-name-display')) $('char-name-display').textContent = state.characterName;
+      if ($('char-level')) $('char-level').textContent = level;
+      if ($('char-title')) $('char-title').textContent = getCharacterTitle(totalStats);
+      if ($('summary-completions')) $('summary-completions').textContent = state.totalCompletions;
+      if ($('summary-best-streak')) $('summary-best-streak').textContent = state.bestWeeklyStreak;
+      if ($('summary-total-stats')) $('summary-total-stats').textContent = totalStats;
+    }
+
+    function renderRadarChart() {
+      const svg = $('radar-chart');
+      if (!svg) return;
+      const cx = 150;
+      const cy = 140;
+      const maxRadius = 92;
+
+      const values = STAT_KEYS.map(k => state.stats[k]);
+      const highestStat = Math.max(0, ...values);
+      const maxVal = Math.max(4, highestStat + 2);
+
+      const angleStep = (Math.PI * 2) / 6;
+      const getPoint = (index, radius) => {
+        const angle = -Math.PI / 2 + index * angleStep;
+        return {
+          x: cx + radius * Math.cos(angle),
+          y: cy + radius * Math.sin(angle)
+        };
+      };
+
+      let svgContent = `
+        <defs>
+          <radialGradient id="radarFill" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.12" />
+          </radialGradient>
+        </defs>
+      `;
+
+      [0.25, 0.5, 0.75, 1].forEach(level => {
+        const pts = STAT_KEYS.map((_, i) => {
+          const p = getPoint(i, maxRadius * level);
+          return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+        }).join(' ');
+        svgContent += `<polygon points="${pts}" fill="none" stroke="#262d3d" stroke-width="1" />`;
+      });
+
+      STAT_KEYS.forEach((_, i) => {
+        const p = getPoint(i, maxRadius);
+        svgContent += `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#262d3d" stroke-width="1" />`;
+      });
+
+      const statPoints = STAT_KEYS.map((key, i) => {
+        const val = state.stats[key];
+        const norm = 0.14 + 0.86 * Math.min(1, val / maxVal);
+        return getPoint(i, maxRadius * norm);
+      });
+
+      const polyPoints = statPoints.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      svgContent += `<polygon points="${polyPoints}" fill="url(#radarFill)" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round" />`;
+
+      STAT_KEYS.forEach((key, i) => {
+        const cfg = STAT_CONFIG[key];
+        const sp = statPoints[i];
+        const lp = getPoint(i, maxRadius + 24);
+
+        svgContent += `<circle cx="${sp.x.toFixed(1)}" cy="${sp.y.toFixed(1)}" r="4.5" fill="${cfg.hex}" stroke="#0f1117" stroke-width="1.8" />`;
+        svgContent += `
+          <text x="${lp.x.toFixed(1)}" y="${(lp.y - 3).toFixed(1)}" text-anchor="middle" fill="${cfg.hex}" font-size="11" font-weight="800" letter-spacing="0.06em">${cfg.code}</text>
+          <text x="${lp.x.toFixed(1)}" y="${(lp.y + 11).toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600">${state.stats[key]}</text>
+        `;
+      });
+
+      svg.innerHTML = svgContent;
+    }
+
+    function renderStatsGrid() {
+      const grid = $('stats-grid');
+      if (!grid) return;
+      grid.innerHTML = STAT_KEYS.map(key => {
+        const cfg = STAT_CONFIG[key];
+        const val = state.stats[key];
+        const mod = getModifier(val);
+
+        return `
+          <div class="bg-[#0f1117]/80 border border-slate-800 hover:border-slate-700 rounded-xl p-3 flex items-center justify-between transition">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full" style="background-color: ${cfg.hex}"></span>
+                <span class="text-xs font-extrabold tracking-wider" style="color: ${cfg.hex}">${cfg.code}</span>
+              </div>
+              <div class="text-xs text-slate-400 mt-0.5">${cfg.name}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-extrabold text-white leading-none">${val}</div>
+              <div class="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700/80">${mod}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTasks() {
+      const container = $('tasks-container');
+      const emptyEl = $('empty-tasks-state');
+      if (!container || !emptyEl) return;
+
+      const todayKey = getTodayKey();
+      const weekKey = getCurrentWeekKey();
+      const weekDates = getWeekDateKeys(weekKey);
+
+      if ($('active-week-range')) {
+        $('active-week-range').textContent = `Bu Hafta (${formatWeekRange(weekKey)})`;
+      }
+
+      const totalCount = state.tasks.length;
+      const completedGoalsCount = state.tasks.filter(t => t.awardedWeeks.includes(weekKey)).length;
+
+      if ($('weekly-goals-progress-text')) {
+        $('weekly-goals-progress-text').textContent = `${completedGoalsCount} / ${totalCount}`;
+      }
+      const barPctTotal = totalCount === 0 ? 0 : Math.round((completedGoalsCount / totalCount) * 100);
+      if ($('weekly-goals-progress-bar')) {
+        $('weekly-goals-progress-bar').style.width = `${barPctTotal}%`;
+      }
+
+      if (totalCount === 0) {
+        container.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      container.innerHTML = state.tasks.map(task => {
+        const cfg = STAT_CONFIG[task.stat] || STAT_CONFIG.STR;
+        const isDoneToday = task.completedDates.includes(todayKey);
+        const doneDatesThisWeek = getTaskCompletedInWeek(task, weekKey);
+        const doneCount = doneDatesThisWeek.length;
+        const isGoalMet = task.awardedWeeks.includes(weekKey) || doneCount >= task.weeklyTarget;
+        const isExtra = doneCount > task.weeklyTarget;
+        const progressPct = Math.min(100, Math.round((doneCount / task.weeklyTarget) * 100));
+
+        const weekPillsHtml = weekDates.map((dKey, idx) => {
+          const isDayDone = task.completedDates.includes(dKey);
+          const isToday = dKey === todayKey;
+          let pillClass = 'bg-[#181c26] text-slate-500 border-slate-800';
+          if (isDayDone) {
+            pillClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/45 font-bold';
+          } else if (isToday) {
+            pillClass = 'bg-amber-500/15 text-amber-300 border-amber-500/60 font-bold';
+          }
+          return `
+            <div class="flex flex-col items-center justify-center py-1 rounded-lg border text-[10px] leading-tight ${pillClass}" title="${formatShortDate(dKey)}">
+              <span>${WEEKDAY_LABELS[idx]}</span>
+              <span class="mt-0.5 text-[9px]">${isDayDone ? '✓' : (isToday ? '•' : '·')}</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-2xl p-4 border transition-all duration-200 ${
+            isGoalMet
+              ? 'bg-[#141c24] border-emerald-500/40 shadow-inner'
+              : isDoneToday
+                ? 'bg-[#141923] border-amber-500/30'
+                : 'bg-[#0f1117]/75 border-slate-800 hover:border-slate-700'
+          }">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border ${cfg.badgeClass}">
+                    ${cfg.code} · ${cfg.name}
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                    task.weeklyStreak > 0
+                      ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                      : 'bg-slate-800 text-slate-400 border border-slate-700/70'
+                  }">
+                    🔥 ${task.weeklyStreak} Hafta Seri
+                  </span>
+                  ${isGoalMet ? `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+                      ✓ Hedef Tamamlandı
+                    </span>
+                  ` : ''}
+                </div>
+
+                <h3 class="text-sm sm:text-base font-semibold truncate ${isDoneToday ? 'text-slate-300' : 'text-white'}">
+                  ${escapeHtml(task.title)}
+                </h3>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                ${
+                  isDoneToday
+                    ? `
+                      <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold text-xs sm:text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Bugün Tamam
+                      </span>
+                      <button type="button" data-action="undo" data-id="${task.id}" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition" title="Bugünkü işareti geri al">
+                        Geri Al
+                      </button>
+                    `
+                    : `
+                      <button type="button" data-action="complete" data-id="${task.id}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.97] text-slate-950 font-bold text-xs sm:text-sm transition shadow-md shadow-amber-500/15">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        ${isGoalMet ? 'Ekstra Yap' : 'Tamamla'}
+                      </button>
+                    `
+                }
+                <button type="button" data-action="delete" data-id="${task.id}" class="p-2 rounded-xl text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Görevi Sil" aria-label="Görevi Sil">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 7 Günlük Mini Takvim (Pzt - Paz) -->
+            <div class="grid grid-cols-7 gap-1.5 mt-3.5">
+              ${weekPillsHtml}
+            </div>
+
+            <!-- Haftalık İlerleme Çubuğu -->
+            <div class="mt-3 pt-2.5 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px] mb-1.5">
+                <span class="text-slate-400 font-medium">
+                  ${isExtra
+                    ? `<span class="text-emerald-400 font-bold">⭐ ${doneCount} / ${task.weeklyTarget} gün · Ekstra! (+1 ${cfg.code} alındı)</span>`
+                    : isGoalMet
+                      ? `<span class="text-amber-400 font-bold">✨ ${doneCount} / ${task.weeklyTarget} gün · +1 ${cfg.code} Kazanıldı!</span>`
+                      : `Bu hafta: <span class="text-slate-200 font-bold">${doneCount} / ${task.weeklyTarget} gün</span> → <span style="color: ${cfg.hex}" class="font-bold">+1 ${cfg.code}</span>`
+                  }
+                </span>
+                <span class="text-slate-500 font-semibold">%${progressPct}</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800/90 rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500 ${isGoalMet ? 'bg-emerald-400' : cfg.barClass}" style="width: ${progressPct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLogs() {
+      const list = $('activity-log');
+      if (!list) return;
+      if ($('log-count')) $('log-count').textContent = `${state.logs.length} kayıt`;
+
+      if (state.logs.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">Henüz kayıt yok.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.logs.map(log => {
+        let icon = '📜';
+        let rowClass = 'bg-[#0f1117]/70 border-slate-800/80 text-slate-300';
+
+        if (log.type === 'statup') {
+          icon = '✨';
+          rowClass = 'bg-amber-500/10 border-amber-500/35 text-amber-200 font-semibold';
+        } else if (log.type === 'complete') {
+          icon = '✓';
+          rowClass = 'bg-[#0f1117]/70 border-slate-800/80 text-slate-200';
+        } else if (log.type === 'warn') {
+          icon = '⚠️';
+          rowClass = 'bg-rose-500/10 border-rose-500/30 text-rose-200';
+        }
+
+        return `
+          <div class="flex items-start gap-2.5 p-2.5 rounded-xl border text-xs ${rowClass}">
+            <span class="shrink-0 mt-0.5">${icon}</span>
+            <div class="flex-1 min-w-0 leading-relaxed">${escapeHtml(log.text)}</div>
+            <span class="shrink-0 text-[10px] text-slate-500 font-medium mt-0.5">${formatShortDate(log.dateKey)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSimBar() {
+      const simDate = getTodayDate();
+      if ($('sim-date-display')) {
+        $('sim-date-display').textContent = `${formatTurkishFullDate(simDate)} · Hafta ${getCurrentWeekNumber(simDate)}`;
+      }
+
+      const offsetBadge = $('sim-offset-badge');
+      if (offsetBadge) {
+        if (state.dayOffset > 0) {
+          offsetBadge.textContent = `+${state.dayOffset} Gün`;
+          offsetBadge.classList.remove('hidden');
+        } else {
+          offsetBadge.classList.add('hidden');
+        }
+      }
+    }
+
+    function renderWeeklyCalendar() {
+      const grid = $('annual-weeks-grid');
+      const yearSelect = $('calendar-year-select');
+      if (!grid || !yearSelect) return;
+
+      const yearStr = String(selectedCalendarYear);
+      const completedArr = Array.isArray(state.completedWeeks[yearStr]) ? state.completedWeeks[yearStr] : [];
+      const completedSet = new Set(completedArr);
+
+      const today = getTodayDate();
+      const activeYear = today.getFullYear();
+      const activeWeekNum = getCurrentWeekNumber(today);
+
+      const yearSet = new Set([2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, activeYear, selectedCalendarYear]);
+      Object.keys(state.completedWeeks || {}).forEach(k => {
+        const num = Number(k);
+        if (Number.isInteger(num) && num >= 2020 && num <= 2100) yearSet.add(num);
+      });
+
+      const sortedYears = Array.from(yearSet).sort((a, b) => a - b);
+      yearSelect.innerHTML = sortedYears
+        .map(y => `<option value="${y}" class="bg-[#181c26] text-slate-100" ${y === selectedCalendarYear ? 'selected' : ''}>${y}</option>`)
+        .join('');
+
+      const doneCount = completedSet.size;
+      const pct = Math.round((doneCount / 52) * 100);
+      if ($('annual-progress-text')) {
+        $('annual-progress-text').textContent = `${doneCount} / 52 Hafta Tamamlandı (%${pct})`;
+      }
+      if ($('annual-progress-bar')) {
+        $('annual-progress-bar').style.width = `${pct}%`;
+      }
+
+      const activeYearDoneSet = new Set(Array.isArray(state.completedWeeks[String(activeYear)]) ? state.completedWeeks[String(activeYear)] : []);
+      const isCurrentWeekDone = activeYearDoneSet.has(activeWeekNum);
+      const toggleCurrentLabel = $('btn-toggle-current-week-label');
+      if (toggleCurrentLabel) {
+        toggleCurrentLabel.textContent = isCurrentWeekDone
+          ? `${activeWeekNum}. Hafta İşaretli`
+          : `Bu Haftayı İşaretle (${activeWeekNum}. Hf)`;
+      }
+
+      let html = '';
+      for (let w = 1; w <= 52; w++) {
+        const isDone = completedSet.has(w);
+        const isCurrent = (selectedCalendarYear === activeYear && w === activeWeekNum);
+        const { start, end } = getWeekRangeForYear(selectedCalendarYear, w);
+        const rangeText = `${formatShortDate(toDateKey(start))} – ${formatShortDate(toDateKey(end))} ${selectedCalendarYear}`;
+        const statusText = isDone ? 'Tamamlandı' : 'Tamamlanmadı';
+        const tooltip = `Hafta ${w}: ${rangeText} · ${statusText}`;
+
+        let cellClass = 'bg-[#0f1117] border-slate-800/90 text-slate-400 hover:border-slate-600 hover:text-slate-200';
+        if (isDone) {
+          cellClass = 'bg-emerald-500/80 border-emerald-400 text-slate-950 font-extrabold shadow-md shadow-emerald-500/20 hover:bg-emerald-400';
+        }
+        if (isCurrent) {
+          cellClass += ' ring-2 ring-amber-400 ring-offset-2 ring-offset-[#181c26]';
+        }
+
+        html += `
+          <button
+            type="button"
+            data-week="${w}"
+            title="${escapeHtml(tooltip)}"
+            aria-label="${escapeHtml(tooltip)}"
+            aria-pressed="${isDone ? 'true' : 'false'}"
+            class="aspect-square rounded-lg border text-xs font-bold flex flex-col items-center justify-center transition-all duration-150 active:scale-95 select-none ${cellClass}"
+          >
+            <span>H${w}</span>
+          </button>
+        `;
+      }
+
+      grid.innerHTML = html;
+    }
+
+    function toggleWeekCompletion(year, weekNum) {
+      const yearStr = String(year);
+      if (!state.completedWeeks || typeof state.completedWeeks !== 'object') {
+        state.completedWeeks = {};
+      }
+      const currentList = Array.isArray(state.completedWeeks[yearStr]) ? [...state.completedWeeks[yearStr]] : [];
+      const idx = currentList.indexOf(weekNum);
+      let marked = false;
+
+      if (idx >= 0) {
+        currentList.splice(idx, 1);
+      } else {
+        currentList.push(weekNum);
+        currentList.sort((a, b) => a - b);
+        marked = true;
+      }
+
+      if (currentList.length === 0) {
+        delete state.completedWeeks[yearStr];
+      } else {
+        state.completedWeeks[yearStr] = currentList;
+      }
+
+      saveState();
+      renderWeeklyCalendar();
+      showToast(
+        marked
+          ? `${year} · ${weekNum}. Hafta tamamlandı olarak işaretlendi!`
+          : `${year} · ${weekNum}. Hafta işareti kaldırıldı.`,
+        marked ? 'success' : 'info'
+      );
+    }
+
+    // =========================================================================
+    // 6. MODALLAR & KULLANICI ETKİLEŞİMLERİ
+    // =========================================================================
+    function renderTargetSelector() {
+      const row = $('target-selector-row');
+      if (!row) return;
+      row.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(num => {
+        const active = selectedModalTarget === num;
+        return `
+          <button type="button" data-target="${num}" class="py-2 rounded-xl border text-xs font-bold transition ${
+            active
+              ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-md shadow-amber-500/20'
+              : 'bg-[#0f1117] text-slate-300 border-slate-800 hover:border-slate-600'
+          }">
+            ${num}g
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderStatSelector() {
+      const grid = $('stat-selector-grid');
+      if (!grid) return;
+      grid.innerHTML = STAT_KEYS.map(key => {
+        const cfg = STAT_CONFIG[key];
+        const isSelected = selectedModalStat === key;
+        return `
+          <button type="button" data-stat="${key}" class="text-left p-3 rounded-xl border transition ${
+            isSelected
+              ? 'bg-slate-800/90 border-amber-500 ring-1 ring-amber-500/40'
+              : 'bg-[#0f1117] border-slate-800 hover:border-slate-700'
+          }">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold tracking-wider" style="color: ${cfg.hex}">${cfg.code} · ${cfg.name}</span>
+              ${isSelected ? '<span class="text-amber-400 text-xs font-bold">Seçili</span>' : ''}
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">${cfg.desc}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openTaskModal() {
+      selectedModalStat = 'STR';
+      selectedModalTarget = 3;
+      const titleInput = $('task-title-input');
+      const errorEl = $('modal-task-error');
+      if (titleInput) {
+        titleInput.value = '';
+        titleInput.classList.remove('border-rose-500');
+      }
+      if (errorEl) errorEl.classList.add('hidden');
+      renderTargetSelector();
+      renderStatSelector();
+      if ($('task-modal')) $('task-modal').classList.remove('hidden');
+      setTimeout(() => { if (titleInput) titleInput.focus(); }, 50);
+    }
+
+    function closeTaskModal() {
+      if ($('task-modal')) $('task-modal').classList.add('hidden');
+    }
+
+    function triggerShake(el) {
+      if (!el) return;
+      el.classList.remove('animate-shake');
+      void el.offsetWidth;
+      el.classList.add('animate-shake');
+    }
+
+    function openStatUpModal(statKey, weeklyStreak, taskTitle) {
+      const cfg = STAT_CONFIG[statKey];
+      if ($('stat-up-message')) {
+        $('stat-up-message').innerHTML = `<span style="color: ${cfg.hex}">+1 ${cfg.code} (${cfg.name})</span> Kazandın!`;
+      }
+      if ($('stat-up-subtext')) {
+        $('stat-up-subtext').textContent = `"${taskTitle}" haftalık hedefine ulaştın! Güncel ${cfg.code}: ${state.stats[statKey]} (${getModifier(state.stats[statKey])}) · 🔥 ${weeklyStreak} Hafta Seri.`;
+      }
+
+      const confettiBox = $('confetti-container');
+      if (confettiBox) {
+        confettiBox.innerHTML = '';
+        const colors = ['#f59e0b', '#ef4444', '#10b981', '#3b82f6', '#a855f7', '#f43f5e'];
+        for (let i = 0; i < 30; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          piece.style.left = Math.random() * 100 + '%';
+          piece.style.top = (-10 - Math.random() * 20) + 'px';
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.animationDelay = (Math.random() * 0.5) + 's';
+          confettiBox.appendChild(piece);
+        }
+      }
+
+      if ($('stat-up-modal')) $('stat-up-modal').classList.remove('hidden');
+    }
+
+    function closeStatUpModal() {
+      if ($('stat-up-modal')) $('stat-up-modal').classList.add('hidden');
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      if ($('confirm-title')) $('confirm-title').textContent = title;
+      if ($('confirm-message')) $('confirm-message').textContent = message;
+      pendingConfirmAction = onConfirm;
+      if ($('confirm-modal')) $('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      if ($('confirm-modal')) $('confirm-modal').classList.add('hidden');
+      pendingConfirmAction = null;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = $('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const styleMap = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+        info: 'bg-[#181c26]/95 border-slate-700 text-slate-200'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-xl backdrop-blur-md animate-pop-in ${styleMap[type] || styleMap.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 6.5. JSON YEDEK AL (EXPORT) & YEDEK YÜKLE (IMPORT)
+    // =========================================================================
+    function exportBackupJson() {
+      try {
+        const todayKey = getTodayKey();
+        const backupPayload = {
+          app: 'Karakter Gelişim Günlüğü',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          exportedDateKey: todayKey,
+          data: state
+        };
+
+        const jsonStr = JSON.stringify(backupPayload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `dnd-gelisim-yedek-${todayKey}.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        addLog('info', `Veriler JSON olarak yedeklendi (dnd-gelisim-yedek-${todayKey}.json).`);
+        saveState();
+        renderLogs();
+        showToast('Yedek dosyası indirildi! (JSON)', 'success');
+      } catch (err) {
+        console.error('Yedek dışa aktarma hatası:', err);
+        showToast('Yedek oluşturulurken bir hata oluştu.', 'error');
+      }
+    }
+
+    function validateAndNormalizeBackup(parsed) {
+      if (!parsed || typeof parsed !== 'object') {
+        throw new Error('Dosya geçerli bir JSON nesnesi içermiyor.');
+      }
+
+      const rawData = (parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+
+      if (!rawData.stats || typeof rawData.stats !== 'object' || Array.isArray(rawData.stats)) {
+        throw new Error('Yedek dosyasında geçerli "stats" alanı bulunamadı.');
+      }
+
+      if (!Array.isArray(rawData.tasks)) {
+        throw new Error('Yedek dosyasında geçerli "tasks" (görevler) listesi bulunamadı.');
+      }
+
+      const normalizedStats = {};
+      STAT_KEYS.forEach(k => {
+        const val = Number(rawData.stats[k]);
+        normalizedStats[k] = Number.isFinite(val) && val >= 0 ? Math.floor(val) : 0;
+      });
+
+      const normalizedTasks = rawData.tasks.map((t, idx) => ({
+        id: (t && t.id) ? String(t.id) : ('task-imp-' + Date.now() + '-' + idx),
+        title: (t && t.title) ? String(t.title).slice(0, 60) : 'İsimsiz Görev',
+        stat: (t && STAT_CONFIG[t.stat]) ? t.stat : 'STR',
+        weeklyTarget: Math.min(7, Math.max(1, Number(t && t.weeklyTarget) || 3)),
+        weeklyStreak: Math.max(0, Number(t && t.weeklyStreak) || 0),
+        completedDates: Array.isArray(t && t.completedDates) ? t.completedDates.filter(d => typeof d === 'string') : [],
+        awardedWeeks: Array.isArray(t && t.awardedWeeks) ? t.awardedWeeks.filter(w => typeof w === 'string') : []
+      }));
+
+      const dayOffset = Number.isFinite(Number(rawData.dayOffset)) ? Number(rawData.dayOffset) : 0;
+
+      const normalizedCompletedWeeks = {};
+      if (rawData.completedWeeks && typeof rawData.completedWeeks === 'object' && !Array.isArray(rawData.completedWeeks)) {
+        Object.keys(rawData.completedWeeks).forEach(yr => {
+          const yrNum = Number(yr);
+          const arr = rawData.completedWeeks[yr];
+          if (Number.isInteger(yrNum) && yrNum >= 2000 && yrNum <= 2200 && Array.isArray(arr)) {
+            const validWeeks = Array.from(new Set(
+              arr.map(Number).filter(w => Number.isInteger(w) && w >= 1 && w <= 52)
+            )).sort((a, b) => a - b);
+            if (validWeeks.length > 0) {
+              normalizedCompletedWeeks[String(yrNum)] = validWeeks;
+            }
+          }
+        });
+      }
+
+      const normalizedState = {
+        characterName: (rawData.characterName && String(rawData.characterName).trim())
+          ? String(rawData.characterName).trim().slice(0, 24)
+          : 'Maceracı',
+        stats: normalizedStats,
+        totalCompletions: Math.max(0, Number(rawData.totalCompletions) || 0),
+        bestWeeklyStreak: Math.max(0, Number(rawData.bestWeeklyStreak) || 0),
+        dayOffset,
+        lastCheckedWeekKey: (typeof rawData.lastCheckedWeekKey === 'string' && rawData.lastCheckedWeekKey)
+          ? rawData.lastCheckedWeekKey
+          : getWeekKey(getSimulatedDate(dayOffset)),
+        completedWeeks: normalizedCompletedWeeks,
+        tasks: normalizedTasks,
+        logs: Array.isArray(rawData.logs) ? rawData.logs.slice(0, 50) : []
+      };
+
+      let backupDateLabel = 'Bilinmiyor';
+      if (parsed.exportedAt) {
+        const dt = new Date(parsed.exportedAt);
+        if (!Number.isNaN(dt.getTime())) {
+          backupDateLabel = dt.toLocaleString('tr-TR', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        }
+      } else if (parsed.exportedDateKey) {
+        backupDateLabel = formatShortDate(parsed.exportedDateKey);
+      }
+
+      return { normalizedState, backupDateLabel };
+    }
+
+    function handleImportFile(file) {
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const text = String(ev.target.result || '');
+          const parsed = JSON.parse(text);
+          const { normalizedState, backupDateLabel } = validateAndNormalizeBackup(parsed);
+
+          const totalStats = STAT_KEYS.reduce((sum, k) => sum + normalizedState.stats[k], 0);
+          const taskCount = normalizedState.tasks.length;
+          const totalCompletedWeeks = Object.values(normalizedState.completedWeeks || {})
+            .reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+
+          const summaryMessage =
+            `Mevcut verilerinin üzerine aşağıdaki yedek yüklenecek:\n\n` +
+            `• Karakter: ${normalizedState.characterName}\n` +
+            `• Toplam Stat: ${totalStats}\n` +
+            `• Görev Sayısı: ${taskCount}\n` +
+            `• Tamamlanan Hafta: ${totalCompletedWeeks}\n` +
+            `• Yedek Tarihi: ${backupDateLabel}\n\n` +
+            `Devam etmek istiyor musun?`;
+
+          const confirmMsgEl = $('confirm-message');
+          if (confirmMsgEl) confirmMsgEl.classList.add('whitespace-pre-line');
+
+          openConfirmModal('Yedeği Geri Yükle', summaryMessage, () => {
+            state = normalizedState;
+            evaluateWeekTransition();
+            addLog('info', `JSON yedeği başarıyla geri yüklendi (${normalizedState.characterName}).`);
+            saveState();
+            renderAll();
+            showToast('Yedek başarıyla geri yüklendi!', 'success');
+          });
+        } catch (err) {
+          console.error('Yedek okuma hatası:', err);
+          const msg = err instanceof SyntaxError
+            ? 'Geçersiz JSON dosyası! Dosya bozuk veya farklı bir formatta.'
+            : (err.message || 'Yedek dosyası doğrulanamadı.');
+          showToast(msg, 'error');
+        }
+      };
+
+      reader.onerror = () => {
+        showToast('Dosya okunurken bir hata oluştu.', 'error');
+      };
+
+      reader.readAsText(file, 'utf-8');
+    }
+
+    // =========================================================================
+    // 7. OLAY DİNLEYİCİLERİ (EVENT LISTENERS)
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        evaluateWeekTransition();
+        saveState();
+        renderAll();
+      } catch (err) {
+        console.error('Başlatma hatası:', err);
+      }
+
+      // Görev Listesi Event Delegation (Tamamla / Geri Al / Sil)
+      const tasksContainer = $('tasks-container');
+      if (tasksContainer) {
+        tasksContainer.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+          if (action === 'complete') completeTaskToday(id);
+          else if (action === 'undo') undoTaskToday(id);
+          else if (action === 'delete') deleteTask(id);
+        });
+      }
+
+      // Hızlı Görev Ekleme Formu
+      const quickForm = $('quick-add-form');
+      const quickInput = $('quick-task-title');
+      const quickStat = $('quick-task-stat');
+      const quickTarget = $('quick-task-target');
+      const quickError = $('quick-add-error');
+
+      if (quickInput && quickError) {
+        quickInput.addEventListener('input', () => {
+          if (quickInput.value.trim()) {
+            quickError.classList.add('hidden');
+            quickInput.classList.remove('border-rose-500');
+          }
+        });
+      }
+
+      if (quickForm && quickInput && quickStat && quickTarget) {
+        quickForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = quickInput.value.trim();
+          if (!title) {
+            if (quickError) quickError.classList.remove('hidden');
+            quickInput.classList.add('border-rose-500');
+            triggerShake(quickForm);
+            quickInput.focus();
+            return;
+          }
+          createTask(title, quickStat.value, Number(quickTarget.value));
+          quickInput.value = '';
+          if (quickError) quickError.classList.add('hidden');
+          quickInput.classList.remove('border-rose-500');
+        });
+      }
+
+      // Karakter Adı Düzenleme
+      const nameRow = $('char-name-row');
+      const nameForm = $('char-name-form');
+      const nameInput = $('char-name-input');
+      const btnEditName = $('btn-edit-name');
+      const btnCancelName = $('btn-cancel-name');
+
+      if (btnEditName && nameRow && nameForm && nameInput) {
+        btnEditName.addEventListener('click', () => {
+          nameInput.value = state.characterName;
+          nameRow.classList.add('hidden');
+          nameForm.classList.remove('hidden');
+          nameInput.focus();
+        });
+      }
+
+      if (btnCancelName && nameRow && nameForm) {
+        btnCancelName.addEventListener('click', () => {
+          nameForm.classList.add('hidden');
+          nameRow.classList.remove('hidden');
+        });
+      }
+
+      if (nameForm && nameInput && nameRow) {
+        nameForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = nameInput.value.trim();
+          if (val) {
+            state.characterName = val;
+            saveState();
+            renderHeader();
+            showToast('Karakter adı güncellendi.', 'success');
+          }
+          nameForm.classList.add('hidden');
+          nameRow.classList.remove('hidden');
+        });
+      }
+
+      // Yeni Görev Ekleme Modalı
+      if ($('btn-open-task-modal')) $('btn-open-task-modal').addEventListener('click', openTaskModal);
+      if ($('btn-close-task-modal')) $('btn-close-task-modal').addEventListener('click', closeTaskModal);
+      if ($('btn-cancel-task-modal')) $('btn-cancel-task-modal').addEventListener('click', closeTaskModal);
+
+      if ($('target-selector-row')) {
+        $('target-selector-row').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-target]');
+          if (!btn) return;
+          selectedModalTarget = Number(btn.dataset.target);
+          renderTargetSelector();
+        });
+      }
+
+      if ($('stat-selector-grid')) {
+        $('stat-selector-grid').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-stat]');
+          if (!btn) return;
+          selectedModalStat = btn.dataset.stat;
+          renderStatSelector();
+        });
+      }
+
+      const modalForm = $('add-task-form');
+      const modalInput = $('task-title-input');
+      const modalError = $('modal-task-error');
+      const modalCard = $('task-modal-card');
+
+      if (modalInput && modalError) {
+        modalInput.addEventListener('input', () => {
+          if (modalInput.value.trim()) {
+            modalError.classList.add('hidden');
+            modalInput.classList.remove('border-rose-500');
+          }
+        });
+      }
+
+      if (modalForm && modalInput) {
+        modalForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = modalInput.value.trim();
+          if (!title) {
+            if (modalError) modalError.classList.remove('hidden');
+            modalInput.classList.add('border-rose-500');
+            triggerShake(modalCard);
+            modalInput.focus();
+            return;
+          }
+          createTask(title, selectedModalStat, selectedModalTarget);
+          modalInput.value = '';
+          if (modalError) modalError.classList.add('hidden');
+          modalInput.classList.remove('border-rose-500');
+          closeTaskModal();
+        });
+      }
+
+      // Stat Artışı Modalı Kapatma
+      if ($('btn-close-stat-up')) $('btn-close-stat-up').addEventListener('click', closeStatUpModal);
+
+      // Onay Modalı Butonları
+      if ($('btn-confirm-cancel')) $('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
+      if ($('btn-confirm-ok')) {
+        $('btn-confirm-ok').addEventListener('click', () => {
+          if (typeof pendingConfirmAction === 'function') {
+            pendingConfirmAction();
+          }
+          closeConfirmModal();
+        });
+      }
+
+      // JSON Yedek Al / Yedek Yükle
+      const importInput = $('import-json-input');
+      if ($('btn-export-backup')) $('btn-export-backup').addEventListener('click', exportBackupJson);
+      if ($('btn-import-backup') && importInput) {
+        $('btn-import-backup').addEventListener('click', () => {
+          importInput.value = '';
+          importInput.click();
+        });
+        importInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleImportFile(file);
+        });
+      }
+
+      // Yıllık 52 Hafta Takvimi Olayları
+      if ($('annual-weeks-grid')) {
+        $('annual-weeks-grid').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-week]');
+          if (!btn) return;
+          const weekNum = Number(btn.dataset.week);
+          if (weekNum >= 1 && weekNum <= 52) {
+            toggleWeekCompletion(selectedCalendarYear, weekNum);
+          }
+        });
+      }
+
+      if ($('btn-prev-year')) {
+        $('btn-prev-year').addEventListener('click', () => {
+          selectedCalendarYear = Math.max(2020, selectedCalendarYear - 1);
+          renderWeeklyCalendar();
+        });
+      }
+
+      if ($('btn-next-year')) {
+        $('btn-next-year').addEventListener('click', () => {
+          selectedCalendarYear = Math.min(2100, selectedCalendarYear + 1);
+          renderWeeklyCalendar();
+        });
+      }
+
+      if ($('calendar-year-select')) {
+        $('calendar-year-select').addEventListener('change', (e) => {
+          const val = Number(e.target.value);
+          if (Number.isInteger(val)) {
+            selectedCalendarYear = val;
+            renderWeeklyCalendar();
+          }
+        });
+      }
+
+      if ($('btn-toggle-current-week')) {
+        $('btn-toggle-current-week').addEventListener('click', () => {
+          const today = getTodayDate();
+          selectedCalendarYear = today.getFullYear();
+          const activeWeekNum = getCurrentWeekNumber(today);
+          toggleWeekCompletion(selectedCalendarYear, activeWeekNum);
+        });
+      }
+
+      // Simülasyon: +1 Gün İlerle
+      if ($('btn-next-day')) {
+        $('btn-next-day').addEventListener('click', () => {
+          state.dayOffset += 1;
+          evaluateWeekTransition();
+          saveState();
+          renderAll();
+          showToast(`Yeni gün: ${formatTurkishFullDate(getTodayDate())}`, 'info');
+        });
+      }
+
+      // Simülasyon: Sonraki Haftaya Geç (Pzt)
+      if ($('btn-next-week')) {
+        $('btn-next-week').addEventListener('click', () => {
+          const daysToMon = getDaysUntilNextMonday(getTodayDate());
+          state.dayOffset += daysToMon;
+          evaluateWeekTransition();
+          saveState();
+          renderAll();
+        });
+      }
+
+      // Simülasyon: Verileri Sıfırla
+      if ($('btn-reset-data')) {
+        $('btn-reset-data').addEventListener('click', () => {
+          openConfirmModal(
+            'Verileri Sıfırla',
+            'Tüm karakter statların, görevlerin, haftalık serilerin, 52 hafta takvimin ve simülasyon tarihin başlangıç haline döndürülecek. Emin misin?',
+            () => {
+              state = createDefaultState();
+              saveState();
+              renderAll();
+              showToast('Tüm veriler sıfırlandı.', 'info');
+            }
+          );
+        });
+      }
+
+      // Modal arka planına tıklayınca veya ESC ile kapatma
+      ['task-modal', 'stat-up-modal', 'confirm-modal'].forEach(id => {
+        const modal = $(id);
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+              modal.classList.add('hidden');
+            }
+          });
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeTaskModal();
+          closeStatUpModal();
+          closeConfirmModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
